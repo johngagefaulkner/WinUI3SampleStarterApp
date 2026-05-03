@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SampleStarterApp (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "SampleStarterApp (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
