@@ -42,9 +42,40 @@
             </TitleBar.RightHeader>
         </TitleBar>
 
-        <Frame
-            x:Name="AppContentFrame"
+        <NavigationView
+            x:Name="AppNavigationView"
             Grid.Row="1"
-            Loaded="AppContentFrame_Loaded" />
+            Background="Transparent"
+            BackgroundSizing="OuterBorderEdge"
+            BorderBrush="Transparent"
+            BorderThickness="0"
+            IsBackButtonVisible="Collapsed"
+            IsPaneOpen="True"
+            IsPaneToggleButtonVisible="False"
+            IsPaneVisible="True"
+            IsSettingsVisible="True"
+            IsTextScaleFactorEnabled="True"
+            IsTitleBarAutoPaddingEnabled="False"
+            ItemInvoked="AppNavigationView_ItemInvoked"
+            PaneDisplayMode="Left">
+            <NavigationView.Resources>
+                <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="Transparent" />
+                <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent" />
+            </NavigationView.Resources>
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    Content="Home"
+                    Icon="Home"
+                    IsSelected="True"
+                    Tag="HomePage" />
+            </NavigationView.MenuItems>
+            <NavigationView.Content>
+                <Frame
+                    x:Name="ContentFrame"
+                    Padding="24"
+                    Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}"
+                    Loaded="ContentFrame_Loaded" />
+            </NavigationView.Content>
+        </NavigationView>
     </Grid>
 </Window>
