@@ -1,33 +1,25 @@
 using System;
-using System.IO;
 
 using Microsoft.UI.Xaml;
+using Windows.Storage;
 
 namespace SampleStarterApp;
 
 /// <summary>
-/// Persists the user's theme choice to a file so it works for both packaged and unpackaged launches.
+/// Persists the user's theme choice in packaged <see cref="ApplicationData.LocalSettings"/>.
 /// </summary>
 internal static class ThemeSettings
 {
-    private static readonly string SettingsFilePath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "SampleStarterApp",
-        "theme.txt");
+    private const string ThemeKey = "AppTheme";
 
     public static ElementTheme Load()
     {
-        try
+        if (ApplicationData.Current.LocalSettings.Values.TryGetValue(ThemeKey, out object? rawValue) &&
+            rawValue is string themeName &&
+            Enum.TryParse(themeName, out ElementTheme theme) &&
+            Enum.IsDefined(theme))
         {
-            if (File.Exists(SettingsFilePath) &&
-                Enum.TryParse(File.ReadAllText(SettingsFilePath).Trim(), out ElementTheme theme) &&
-                Enum.IsDefined(theme))
-            {
-                return theme;
-            }
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
+            return theme;
         }
 
         return ElementTheme.Default;
@@ -35,13 +27,6 @@ internal static class ThemeSettings
 
     public static void Save(ElementTheme theme)
     {
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(SettingsFilePath)!);
-            File.WriteAllText(SettingsFilePath, theme.ToString());
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-        }
+        ApplicationData.Current.LocalSettings.Values[ThemeKey] = theme.ToString();
     }
 }

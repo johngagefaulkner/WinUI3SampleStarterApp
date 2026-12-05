@@ -5,6 +5,7 @@ using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace SampleStarterApp;
 
@@ -28,8 +29,6 @@ public sealed partial class MainWindow : Window
 
         // Set custom App Icon
         this.AppWindow.SetIcon(AppIconPath);
-        this.AppWindow.SetTaskbarIcon(AppIconPath);
-        this.AppWindow.SetTitleBarIcon(AppIconPath);
 
         // Customize the TitleBar
         CustomizeTitleBar(TitleBarHeightOption.Tall, TitleBarTheme.UseDefaultAppMode);
@@ -40,34 +39,37 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private void CustomizeTitleBar(TitleBarHeightOption titleBarHeightOption, TitleBarTheme titleBarTheme)
     {
-        AppWindowTitleBar _titleBar = this.AppWindow.TitleBar;
-        _titleBar.BackgroundColor = Colors.Transparent;
-        _titleBar.ButtonBackgroundColor = Colors.Transparent;
-        _titleBar.InactiveBackgroundColor = Colors.Transparent;
-        _titleBar.ButtonInactiveBackgroundColor = Colors.Transparent;
-        _titleBar.PreferredHeightOption = titleBarHeightOption;
-        _titleBar.PreferredTheme = titleBarTheme;
-
-        if (_titleBar.PreferredHeightOption is TitleBarHeightOption.Tall)
-        {
-            // Adjust the TitleBar height to accommodate the default Tall height option, 48px.
-            double titleBarHeight = 48;
-            AppTitleBar.Height = titleBarHeight;
-            AppTitleBar.MinHeight = titleBarHeight;
-            AppTitleBar.MaxHeight = titleBarHeight;
-        }
+        AppWindowTitleBar titleBar = this.AppWindow.TitleBar;
+        titleBar.BackgroundColor = Colors.Transparent;
+        titleBar.ButtonBackgroundColor = Colors.Transparent;
+        titleBar.InactiveBackgroundColor = Colors.Transparent;
+        titleBar.ButtonInactiveBackgroundColor = Colors.Transparent;
+        titleBar.PreferredHeightOption = titleBarHeightOption;
+        titleBar.PreferredTheme = titleBarTheme;
     }
 
     private void AppNavigationView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
     {
         if (args.IsSettingsInvoked)
         {
-            ContentFrame.Navigate(typeof(Pages.SettingsPage));
+            if (ContentFrame.CurrentSourcePageType != typeof(Pages.SettingsPage))
+            {
+                ContentFrame.Navigate(typeof(Pages.SettingsPage));
+            }
         }
         else if (args.InvokedItemContainer?.Tag is string itemTag &&
-            PageMap.TryGetValue(itemTag, out Type? pageType))
+            PageMap.TryGetValue(itemTag, out Type? pageType) &&
+            ContentFrame.CurrentSourcePageType != pageType)
         {
             ContentFrame.Navigate(pageType);
+        }
+    }
+
+    private void AppNavigationView_BackRequested(NavigationView sender, NavigationViewBackRequestedEventArgs args)
+    {
+        if (ContentFrame.CanGoBack)
+        {
+            ContentFrame.GoBack();
         }
     }
 
@@ -77,5 +79,33 @@ public sealed partial class MainWindow : Window
         {
             ContentFrame.Navigate(typeof(Pages.HomePage));
         }
+    }
+
+    private void ContentFrame_Navigated(object sender, NavigationEventArgs e)
+    {
+        AppNavigationView.IsBackEnabled = ContentFrame.CanGoBack;
+
+        if (e.SourcePageType == typeof(Pages.SettingsPage))
+        {
+            AppNavigationView.SelectedItem = AppNavigationView.SettingsItem;
+            return;
+        }
+
+        foreach (object item in AppNavigationView.MenuItems)
+        {
+            if (item is NavigationViewItem navItem &&
+                navItem.Tag is string tag &&
+                PageMap.TryGetValue(tag, out Type? pageType) &&
+                pageType == e.SourcePageType)
+            {
+                AppNavigationView.SelectedItem = navItem;
+                break;
+            }
+        }
+    }
+
+    private void TitleBarSearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+    {
+        // Handle title bar search queries here (e.g., filter items or navigate to a search results page).
     }
 }
