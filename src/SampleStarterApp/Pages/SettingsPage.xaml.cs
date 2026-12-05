@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text;
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -15,24 +14,25 @@ public sealed partial class SettingsPage : Page
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
-        ThemeSelectorRadioButtonsGroup.SelectedIndex = App.GetAppTheme() switch
+        string currentTag = ThemeSettings.Load().ToString();
+
+        foreach (object item in ThemeSelectorRadioButtonsGroup.Items)
         {
-            ElementTheme.Light => 1,
-            ElementTheme.Dark => 2,
-            _ => 0
-        };
+            if (item is RadioButton { Tag: string tag } && tag == currentTag)
+            {
+                ThemeSelectorRadioButtonsGroup.SelectedItem = item;
+                break;
+            }
+        }
     }
 
     private void ThemeSelectorRadioButtonsGroup_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        ElementTheme selectedTheme = ThemeSelectorRadioButtonsGroup.SelectedIndex switch
+        if (ThemeSelectorRadioButtonsGroup.SelectedItem is RadioButton { Tag: string tag } &&
+            Enum.TryParse(tag, out ElementTheme selectedTheme) &&
+            selectedTheme != App.GetAppTheme())
         {
-            0 => ElementTheme.Default,
-            1 => ElementTheme.Light,
-            2 => ElementTheme.Dark,
-            _ => ElementTheme.Default
-        };
-
-        App.SetAppTheme(selectedTheme);
+            App.SetAppTheme(selectedTheme);
+        }
     }
 }

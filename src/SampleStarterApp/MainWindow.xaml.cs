@@ -1,13 +1,21 @@
 ﻿using System;
+using System.Collections.Generic;
 
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 
 namespace SampleStarterApp;
 
 public sealed partial class MainWindow : Window
 {
+    // Explicit map instead of Type.GetType, which breaks under trimming.
+    private static readonly Dictionary<string, Type> PageMap = new()
+    {
+        [nameof(Pages.HomePage)] = typeof(Pages.HomePage),
+    };
+
     private static readonly string AppIconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Images", "SampleStarterAppIcon.ico");
 
     public MainWindow()
@@ -50,11 +58,24 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void AppContentFrame_Loaded(object sender, RoutedEventArgs e)
+    private void AppNavigationView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
     {
-        if (AppContentFrame.SourcePageType == null)
+        if (args.IsSettingsInvoked)
         {
-            AppContentFrame.Navigate(typeof(MainPage));
+            ContentFrame.Navigate(typeof(Pages.SettingsPage));
+        }
+        else if (args.InvokedItemContainer?.Tag is string itemTag &&
+            PageMap.TryGetValue(itemTag, out Type? pageType))
+        {
+            ContentFrame.Navigate(pageType);
+        }
+    }
+
+    private void ContentFrame_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (ContentFrame.SourcePageType is null)
+        {
+            ContentFrame.Navigate(typeof(Pages.HomePage));
         }
     }
 }

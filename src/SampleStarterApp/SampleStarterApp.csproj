@@ -14,12 +14,6 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
-		<None Remove="MainPage.xaml" />
-		<None Remove="Pages\HomePage.xaml" />
-		<None Remove="Pages\SettingsPage.xaml" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<Content Include="Assets\SplashScreen.scale-200.png" />
 		<Content Include="Assets\LockScreenLogo.scale-200.png" />
 		<Content Include="Assets\Square150x150Logo.scale-200.png" />
@@ -45,21 +39,6 @@
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<Page Update="MainPage.xaml">
-			<Generator>MSBuild:Compile</Generator>
-		</Page>
-	</ItemGroup>
-	<ItemGroup>
-		<Page Update="Pages\HomePage.xaml">
-			<Generator>MSBuild:Compile</Generator>
-		</Page>
-	</ItemGroup>
-	<ItemGroup>
-		<Page Update="Pages\SettingsPage.xaml">
-			<Generator>MSBuild:Compile</Generator>
-		</Page>
-	</ItemGroup>
 	<ItemGroup>
 		<Content Update="Assets\Images\SampleStarterAppIcon.ico">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
