@@ -7,6 +7,9 @@ namespace SampleStarterApp.Pages;
 
 public sealed partial class SettingsPage : Page
 {
+    private static ElementTheme RequestedTheme =>
+        (App.AppMainWindow.Content as FrameworkElement)?.RequestedTheme ?? ElementTheme.Default;
+
     public SettingsPage()
     {
         InitializeComponent();
@@ -14,7 +17,7 @@ public sealed partial class SettingsPage : Page
 
     private void Page_Loaded(object sender, RoutedEventArgs e)
     {
-        string currentTag = ThemeSettings.Load().ToString();
+        string currentTag = RequestedTheme.ToString();
 
         foreach (object item in ThemeSelectorRadioButtonsGroup.Items)
         {
@@ -30,7 +33,7 @@ public sealed partial class SettingsPage : Page
     {
         if (ThemeSelectorRadioButtonsGroup.SelectedItem is RadioButton { Tag: string tag } &&
             Enum.TryParse(tag, out ElementTheme selectedTheme) &&
-            selectedTheme != App.GetAppTheme())
+            selectedTheme != RequestedTheme)
         {
             App.SetAppTheme(selectedTheme);
         }
