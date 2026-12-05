@@ -29,27 +29,32 @@
             </TitleBar.IconSource>
             <TitleBar.Content>
                 <AutoSuggestBox
+                    x:Name="TitleBarSearchBox"
                     Width="360"
                     VerticalAlignment="Center"
                     PlaceholderText="Search.."
-                    QueryIcon="Find" />
+                    QueryIcon="Find"
+                    QuerySubmitted="TitleBarSearchBox_QuerySubmitted" />
             </TitleBar.Content>
             <TitleBar.RightHeader>
                 <PersonPicture
+                    x:Name="UserProfilePicture"
                     Width="30"
                     Height="30"
-                    Initials="HI" />
+                    Initials="HI"
+                    ToolTipService.ToolTip="User profile" />
             </TitleBar.RightHeader>
         </TitleBar>
 
         <NavigationView
             x:Name="AppNavigationView"
             Grid.Row="1"
+            BackRequested="AppNavigationView_BackRequested"
             Background="Transparent"
             BackgroundSizing="OuterBorderEdge"
             BorderBrush="Transparent"
             BorderThickness="0"
-            IsBackButtonVisible="Collapsed"
+            IsBackButtonVisible="Auto"
             IsPaneOpen="True"
             IsPaneToggleButtonVisible="False"
             IsPaneVisible="True"
@@ -73,8 +78,9 @@
                 <Frame
                     x:Name="ContentFrame"
                     Padding="24"
-                    Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}"
-                    Loaded="ContentFrame_Loaded" />
+                    Background="Transparent"
+                    Loaded="ContentFrame_Loaded"
+                    Navigated="ContentFrame_Navigated" />
             </NavigationView.Content>
         </NavigationView>
     </Grid>

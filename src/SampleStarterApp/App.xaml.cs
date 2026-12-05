@@ -19,7 +19,7 @@ public partial class App : Application
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
         AppMainWindow = new();
-        SetAppTheme(ThemeSettings.Load());
+        ApplyAppTheme(ThemeSettings.Load());
         AppMainWindow.Activate();
     }
 
@@ -39,12 +39,18 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Sets the visual theme for the app's main content and the TitleBar.
+    /// Applies and persists the visual theme for the app's main content and the TitleBar.
     /// </summary>
     /// <remarks>If the content is a <see cref="FrameworkElement"/>, its <see cref="FrameworkElement.RequestedTheme"/> property is updated. The app
     /// window's <see cref="AppWindowTitleBar.PreferredTheme"/> is also set to match the specified theme.</remarks>
     /// <param name="theme">The app theme to apply to the content and <see cref="AppWindowTitleBar"/>. Must be a valid value of the <see cref="ElementTheme"/> enumeration.</param>
     public static void SetAppTheme(ElementTheme theme)
+    {
+        ApplyAppTheme(theme);
+        ThemeSettings.Save(theme);
+    }
+
+    private static void ApplyAppTheme(ElementTheme theme)
     {
         AppMainWindow.AppWindow.TitleBar.PreferredTheme = theme switch
         {
@@ -58,7 +64,5 @@ public partial class App : Application
         {
             fwElement.RequestedTheme = theme;
         }
-
-        ThemeSettings.Save(theme);
     }
 }

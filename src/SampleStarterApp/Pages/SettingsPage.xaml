@@ -38,18 +38,9 @@
                 x:Name="ThemeSelectorRadioButtonsGroup"
                 Header="Theme:"
                 SelectionChanged="ThemeSelectorRadioButtonsGroup_SelectionChanged">
-                <RadioButton
-                    Content="System (Default)"
-                    IsChecked="{x:Null}"
-                    Tag="Default" />
-                <RadioButton
-                    Content="Light"
-                    IsChecked="{x:Null}"
-                    Tag="Light" />
-                <RadioButton
-                    Content="Dark"
-                    IsChecked="{x:Null}"
-                    Tag="Dark" />
+                <RadioButton Content="System (Default)" Tag="Default" />
+                <RadioButton Content="Light" Tag="Light" />
+                <RadioButton Content="Dark" Tag="Dark" />
             </RadioButtons>
         </StackPanel>
     </Grid>
