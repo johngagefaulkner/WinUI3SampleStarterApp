@@ -19,6 +19,7 @@ public partial class App : Application
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
     {
         AppMainWindow = new();
+        SetAppTheme(ThemeSettings.Load());
         AppMainWindow.Activate();
     }
 
@@ -57,5 +58,7 @@ public partial class App : Application
         {
             fwElement.RequestedTheme = theme;
         }
+
+        ThemeSettings.Save(theme);
     }
 }

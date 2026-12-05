@@ -1,4 +1,6 @@
-﻿using Microsoft.UI;
+﻿using System;
+
+using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 
@@ -6,7 +8,7 @@ namespace SampleStarterApp;
 
 public sealed partial class MainWindow : Window
 {
-    private const string AppIconPath = "/Assets/Images/SampleStarterAppIcon.ico";
+    private static readonly string AppIconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Images", "SampleStarterAppIcon.ico");
 
     public MainWindow()
     {

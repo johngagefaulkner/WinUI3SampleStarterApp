@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -7,6 +8,11 @@ namespace SampleStarterApp;
 
 public sealed partial class MainPage : Page
 {
+    private static readonly Dictionary<string, Type> PageMap = new()
+    {
+        [nameof(Pages.HomePage)] = typeof(Pages.HomePage),
+    };
+
     public MainPage()
     {
         InitializeComponent();
@@ -30,10 +36,8 @@ public sealed partial class MainPage : Page
                     return;
                 }
 
-                var pageName = $"SampleStarterApp.Pages.{itemTag}";
-                var pageType = Type.GetType(pageName);
-
-                if (pageType != null)
+                // Explicit map instead of Type.GetType, which breaks under trimming.
+                if (PageMap.TryGetValue(itemTag, out Type? pageType))
                 {
                     ContentFrame.Navigate(pageType);
                 }
